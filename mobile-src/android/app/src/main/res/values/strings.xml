@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">红警2引擎</string>
+    <string name="setup_copying">正在复制 %1$s …</string>
+    <string name="setup_exit">退出</string>
+    <string name="setup_failed">导入失败：%1$s</string>
+    <string name="setup_folder">引擎读取文件的目录：</string>
+    <string name="setup_how">添加方法：\n 1. 在电脑上打开您的《红色警戒 2》安装目录（包含 ra2.mix 的文件夹），把上述文件放入名为 RA2 的文件夹，再把这个文件夹复制到手机的 Download 目录（可用 USB 文件传输，或 adb push 到 /sdcard/Download/RA2/）。\n 2. 点击“导入游戏文件”。在文件选择器中进入 RA2 文件夹本身（Android 不允许选择 Download、存储根目录或整个磁盘），然后点击“使用此文件夹”并选择“允许”。选择包含 RA2 的上级文件夹也可以。\n 3. 文件会被复制到应用内（约 750 MB，不到一分钟），随后游戏自动启动。复制完成前请保持此界面开启。\n\n也可以通过 USB（MTP）直接复制到上面显示的目录。</string>
+    <string name="setup_import">导入游戏文件</string>
+    <string name="setup_imported">已导入 %1$d 个文件。</string>
+    <string name="setup_intro">本应用仅为游戏引擎。它使用您自备的游戏文件运行原版《红色警戒 2》；不包含任何游戏数据。</string>
+    <string name="setup_missing_optional">缺少（可选，缺少会失去相应功能）：</string>
+    <string name="setup_missing_required">缺少（必需）：</string>
+    <string name="setup_no_files">所选文件夹中没有《红色警戒 2》游戏文件。请进入包含 ra2.mix 的 RA2 文件夹本身，然后点击“使用此文件夹”。</string>
+    <string name="setup_ready">所有必需文件均已就绪。</string>
+    <string name="setup_reimport_note">您可以随时再次导入以添加或替换文件（战役地图、音乐、补丁、动画）：长按应用图标并选择“导入游戏文件”，或在游戏内打开“选项”再选择“游戏文件”。存档和设置会保留。如果游戏正在运行，新文件会在下次启动时生效。</string>
+    <string name="setup_start">启动</string>
+    <string name="setup_title">需要《红色警戒 2》游戏文件</string>
+    <string name="setup_title_ready">《红色警戒 2》游戏文件</string>
+    <string name="shortcut_import_long">导入或替换游戏文件</string>
+    <string name="shortcut_import_short">导入游戏文件</string>
+</resources>

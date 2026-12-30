@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- RA2 engine (org.ra2.engine). versionCode/versionName come from
+     app/build.gradle (the repo's VERSION file), not from here (W2-AR-11). -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    android:installLocation="auto">
+
+    <!-- OpenGL ES 2.0 -->
+    <uses-feature android:glEsVersion="0x00020000" />
+
+    <!-- Touchscreen support -->
+    <uses-feature
+        android:name="android.hardware.touchscreen"
+        android:required="false" />
+
+    <!-- Game controller support -->
+    <uses-feature
+        android:name="android.hardware.bluetooth"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.gamepad"
+        android:required="false" />
+    <uses-feature
+        android:name="android.hardware.usb.host"
+        android:required="false" />
+
+    <!-- External mouse input events -->
+    <uses-feature
+        android:name="android.hardware.type.pc"
+        android:required="false" />
+
+    <!-- Storage needs no permission: the game files come in through the
+         Storage Access Framework picker (SetupActivity) or MTP into the app's
+         own external files dir; saves and RA2.INI live in internal storage.
+         Multiplayer (engine/net): UDP sockets need INTERNET; LAN discovery
+         needs the Wi-Fi state and a MulticastLock (CHANGE_WIFI_MULTICAST_STATE)
+         to receive broadcasts. All four are normal (install-time) permissions. -->
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+    <uses-permission android:name="android.permission.ACCESS_WIFI_STATE" />
+    <uses-permission android:name="android.permission.CHANGE_WIFI_MULTICAST_STATE" />
+
+    <!-- W2-AR-12: backups keep RA2.INI + saves only (never the user's ~750 MB
+         of game files). -->
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
+    <application android:label="@string/app_name"
+        android:icon="@mipmap/ic_launcher"
+        android:allowBackup="true"
+        android:fullBackupContent="@xml/backup_rules"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:appCategory="game"
+        android:isGame="true"
+        android:theme="@style/AppTheme"
+        android:hardwareAccelerated="true" >
+        <provider android:name="org.ra2.engine.UpdateProvider"
+            android:authorities="org.ra2.engine.updates" android:exported="false"
+            android:grantUriPermissions="true"/>
+
+        <!-- W2-AR-03/-04: launcher. Checks for the game files, offers the
+             in-app import, then starts the game. Own process so the engine's
+             exit() cannot kill it. -->
+        <activity android:name="org.ra2.engine.SetupActivity"
+            android:label="@string/app_name"
+            android:process=":setup"
+            android:screenOrientation="sensorLandscape"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <!-- W6-06-05: the "Import game files" launcher shortcut. -->
+            <meta-data android:name="android.app.shortcuts" android:resource="@xml/shortcuts" />
+        </activity>
+
+        <!-- The game (SDL). W2-AR-12: sensorLandscape so the device can be
+             flipped 180 degrees. W6-01-10: every configuration change an app
+             may declare is handled in place (density / font scale / colour
+             mode / ... no longer restart the activity). Changes that cannot
+             be declared (an overlay or navigation-mode switch) still restart
+             it; RA2Activity.onDestroy then keeps the background autosave. -->
+        <activity android:name="org.ra2.engine.RA2Activity"
+            android:label="@string/app_name"
+            android:alwaysRetainTaskState="true"
+            android:launchMode="singleInstance"
+            android:screenOrientation="sensorLandscape"
+            android:configChanges="layoutDirection|locale|orientation|uiMode|screenLayout|screenSize|smallestScreenSize|keyboard|keyboardHidden|navigation|density|fontScale|colorMode|touchscreen|mcc|mnc|fontWeightAdjustment|grammaticalGender"
+            android:preferMinimalPostProcessing="true"
+            android:windowSoftInputMode="adjustPan"
+            android:exported="false"
+            >
+            <!-- Let Android know that we can handle some USB devices and should receive this event -->
+            <intent-filter>
+                <action android:name="android.hardware.usb.action.USB_DEVICE_ATTACHED" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

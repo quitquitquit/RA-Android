@@ -1,0 +1,1157 @@
+# W5-A: ALL03 (Washington) won with real orders only (no cheats). Base from
+# the sidebar (power, 2 refineries, barracks, war factory), Grizzly batches
+# trained to an army of 30+ (topped up after raids), staged mid-map, then the type-selected tanks + IFVs
+# attack the Psychic Beacon until it falls; the scripted Dugan/helicopter exit
+# then wins the mission. (Needs the W5-A campaign economy: harvest income.)
+set render_every 3000
+set on_quit continue
+set campaign ALL03u.MAP GDI
+until 60 scene == campaign-load
+click start
+until 300 scene == game
+wait 30
+until 1500 input_locked == 0
+if units(0,E1) > 0 then click unit 0:E1:0
+key t
+key t
+click cell 87 127
+wait 300
+if units(0,E1) > 0 then click unit 0:E1:0
+key t
+key t
+key d
+wait 5
+let n_GAPOWR = built(0,GAPOWR)
+until 900 can_build(GAPOWR) == 1
+click tab:0
+click cameo:GAPOWR
+until 2400 queue_ready(structure) == 1
+click cameo:GAPOWR
+place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+until 600 built(0,GAPOWR) > $n_GAPOWR
+let n_GAREFN = built(0,GAREFN)
+until 900 can_build(GAREFN) == 1
+click tab:0
+click cameo:GAREFN
+until 2400 queue_ready(structure) == 1
+click cameo:GAREFN
+place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+until 600 built(0,GAREFN) > $n_GAREFN
+let n_GAPILE = built(0,GAPILE)
+until 900 can_build(GAPILE) == 1
+click tab:0
+click cameo:GAPILE
+until 2400 queue_ready(structure) == 1
+click cameo:GAPILE
+place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+until 600 built(0,GAPILE) > $n_GAPILE
+let n_GAPILL = built(0,GAPILL)
+until 900 can_build(GAPILL) == 1
+click tab:1
+click cameo:GAPILL
+until 2400 queue_ready(defense) == 1
+click cameo:GAPILL
+place near 97 123
+wait 1
+if placing == 1 then place near 97 123
+wait 1
+if placing == 1 then place near 97 123
+wait 1
+if placing == 1 then place near 97 123
+wait 1
+if placing == 1 then place near 97 123
+until 600 built(0,GAPILL) > $n_GAPILL
+let n_GAPILL = built(0,GAPILL)
+until 900 can_build(GAPILL) == 1
+click tab:1
+click cameo:GAPILL
+until 2400 queue_ready(defense) == 1
+click cameo:GAPILL
+place near 100 123
+wait 1
+if placing == 1 then place near 100 123
+wait 1
+if placing == 1 then place near 100 123
+wait 1
+if placing == 1 then place near 100 123
+wait 1
+if placing == 1 then place near 100 123
+until 600 built(0,GAPILL) > $n_GAPILL
+let n_GAPOWR = built(0,GAPOWR)
+until 900 can_build(GAPOWR) == 1
+click tab:0
+click cameo:GAPOWR
+until 2400 queue_ready(structure) == 1
+click cameo:GAPOWR
+place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+until 600 built(0,GAPOWR) > $n_GAPOWR
+let n_GAWEAP = built(0,GAWEAP)
+until 900 can_build(GAWEAP) == 1
+click tab:0
+click cameo:GAWEAP
+until 2400 queue_ready(structure) == 1
+click cameo:GAWEAP
+place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+until 600 built(0,GAWEAP) > $n_GAWEAP
+until 900 cameo(MTNK) == 1
+click tab:3
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+let n_GAWEAP = built(0,GAWEAP)
+until 900 can_build(GAWEAP) == 1
+click tab:0
+click cameo:GAWEAP
+until 2400 queue_ready(structure) == 1
+click cameo:GAWEAP
+place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+until 600 built(0,GAWEAP) > $n_GAWEAP
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+let n_GAREFN = built(0,GAREFN)
+until 900 can_build(GAREFN) == 1
+click tab:0
+click cameo:GAREFN
+until 2400 queue_ready(structure) == 1
+click cameo:GAREFN
+place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+until 600 built(0,GAREFN) > $n_GAREFN
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+let n_GAPOWR = built(0,GAPOWR)
+until 900 can_build(GAPOWR) == 1
+click tab:0
+click cameo:GAPOWR
+until 2400 queue_ready(structure) == 1
+click cameo:GAPOWR
+place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+until 600 built(0,GAPOWR) > $n_GAPOWR
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+let n_GAWEAP = built(0,GAWEAP)
+until 900 can_build(GAWEAP) == 1
+click tab:0
+click cameo:GAWEAP
+until 2400 queue_ready(structure) == 1
+click cameo:GAWEAP
+place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+wait 1
+if placing == 1 then place auto
+until 600 built(0,GAWEAP) > $n_GAWEAP
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click tab:3
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click tab:3
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 9
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click tab:3
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 9 and cameo(MTNK) == 1 then click cameo:MTNK
+until 4000 units(0,MTNK) >= 9
+until 900 cameo(MTNK) == 1
+click tab:3
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click tab:3
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click tab:3
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 18
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click tab:3
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 18 and cameo(MTNK) == 1 then click cameo:MTNK
+until 4000 units(0,MTNK) >= 18
+until 900 cameo(MTNK) == 1
+click tab:3
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click tab:3
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click tab:3
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 27
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click tab:3
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 27 and cameo(MTNK) == 1 then click cameo:MTNK
+until 4000 units(0,MTNK) >= 27
+until 900 cameo(MTNK) == 1
+click tab:3
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+click cameo:MTNK
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click tab:3
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click tab:3
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if outcome == RUNNING and units(0,MTNK) > 0 then click unit 0:MTNK:0 soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 then key t
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) < 8 then click unit 1:E2:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,SHK) < 8 then click unit 1:SHK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTK) < 8 then click unit 1:HTK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,HTNK) < 8 then click unit 1:HTNK:near soft
+if outcome == RUNNING and units(0,MTNK) > 0 and selected > 0 and sel_near(1,E2) >= 8 and sel_near(1,SHK) >= 8 and sel_near(1,HTK) >= 8 and sel_near(1,HTNK) >= 8 then click cell 90 127 alt
+waituntil 330 units(0,MTNK) >= 30
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click tab:3
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click cameo:MTNK
+if units(0,MTNK) < 30 and cameo(MTNK) == 1 then click cameo:MTNK
+until 4000 units(0,MTNK) >= 30
+dump
+if units(0,MTNK) > 0 then click unit 0:MTNK:0
+if units(0,FV) > 0 then click unit 0:FV:0 shift
+key t
+key t
+click cell 80 80
+wait 600
+dump
+if outcome == RUNNING and cameo(MTNK) == 1 then click tab:3
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and cameo(MTNK) == 1 then click tab:3
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and cameo(MTNK) == 1 then click tab:3
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and cameo(MTNK) == 1 then click tab:3
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,MTNK) > 0 then click unit 0:MTNK:0
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 and units(0,FV) > 0 then click unit 0:FV:0 shift
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then key t
+if outcome == RUNNING and buildings(1,NAPSYB) > 0 then click building 1:NAPSYB:0
+if outcome == RUNNING then wait 300
+if outcome == RUNNING then dump
+if outcome == RUNNING and cameo(MTNK) == 1 then click tab:3
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+if outcome == RUNNING and cameo(MTNK) == 1 then click cameo:MTNK
+until 6000 outcome == WON
+end expect WON
